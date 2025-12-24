@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Rajgeet Multispecialist Hospital</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-heartbeat"></i> Rajgeet Multispecialist Hospital
+        </div>
+        <ul class="nav-links">
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('about_page') }}">About</a></li>
+            <li><a href="{{ url_for('features_page') }}">Features</a></li>
+            <li><a href="{{ url_for('contact_page') }}" class="active">Contact</a></li>
+        </ul>
+        <div class="nav-buttons">
+            <a href="{{ url_for('auth_page') }}" class="btn btn-outline">Login</a>
+            <a href="{{ url_for('auth_page') }}" class="btn btn-primary">Sign Up</a>
+        </div>
+    </nav>
+
+    <section class="contact-section" style="padding: 60px 0;">
+        <div class="contact-container">
+            <div class="section-title">
+                <h2>Get In Touch With Us</h2>
+                <p>Have questions? We'd love to hear from you. Contact us anytime.</p>
+            </div>
+
+            <!-- Contact Info Cards -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-bottom: 60px;">
+                <div style="background: var(--card-bg); padding: 40px; border-radius: 12px; box-shadow: var(--card-shadow); text-align: center;">
+                    <div style="font-size: 2.5rem; color: var(--secondary-color); margin-bottom: 20px;">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3 style="color: var(--site-text); margin-bottom: 15px;">Visit Us</h3>
+                    <p style="color: var(--site-text-muted); line-height: 1.8;">
+                        123 Health Street<br>
+                        Medical District<br>
+                        New York, NY 10001<br>
+                        USA
+                    </p>
+                </div>
+                <div style="background: var(--card-bg); padding: 40px; border-radius: 12px; box-shadow: var(--card-shadow); text-align: center;">
+                    <div style="font-size: 2.5rem; color: var(--secondary-color); margin-bottom: 20px;">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <h3 style="color: var(--site-text); margin-bottom: 15px;">Call Us</h3>
+                    <p style="color: var(--site-text-muted); line-height: 1.8;">
+                        General: +1 (555) 123-4567<br>
+                        Emergency: +1 (555) 123-4568<br>
+                        Appointments: +1 (555) 123-4569<br>
+                        24/7 Available
+                    </p>
+                </div>
+                <div style="background: var(--card-bg); padding: 40px; border-radius: 12px; box-shadow: var(--card-shadow); text-align: center;">
+                    <div style="font-size: 2.5rem; color: var(--secondary-color); margin-bottom: 20px;">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3 style="color: var(--site-text); margin-bottom: 15px;">Email Us</h3>
+                    <p style="color: var(--site-text-muted); line-height: 1.8;">
+                        General: info@rajgeet.com<br>
+                        Appointments: appt@rajgeet.com<br>
+                        Emergencies: emergency@rajgeet.com<br>
+                        Support: support@rajgeet.com
+                    </p>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div style="background: var(--card-bg); padding: 50px; border-radius: 12px; box-shadow: var(--card-shadow); margin-bottom: 60px;">
+                <h3 style="color: var(--primary-light); margin-bottom: 30px; font-size: 1.6rem;">Send us a Message</h3>
+                <form class="contact-form" method="post" action="{{ url_for('contact_submit') }}">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" name="first_name" placeholder=" " required>
+                            <label>First Name</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" name="last_name" placeholder=" " required>
+                            <label>Last Name</label>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="email" name="email" placeholder=" " required>
+                            <label>Email Address</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" name="phone" placeholder=" " required>
+                            <label>Phone Number</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" name="subject" placeholder=" " required>
+                        <label>Subject</label>
+                    </div>
+                    <div class="form-group">
+                        <textarea name="message" placeholder=" " rows="6" required></textarea>
+                        <label>Your Message</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 15px;">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
+
+            <!-- Business Hours -->
+            <div style="background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%); 
+                        padding: 50px; border-radius: 12px; margin-bottom: 60px;">
+                <h3 style="color: white; margin-bottom: 30px; font-size: 1.6rem; text-align: center;">Business Hours</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; text-align: center;">
+                    <div>
+                        <h4 style="color: var(--secondary-color); margin-bottom: 10px;">Monday - Friday</h4>
+                        <p style="color: white;">9:00 AM - 9:00 PM</p>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--secondary-color); margin-bottom: 10px;">Saturday</h4>
+                        <p style="color: white;">10:00 AM - 6:00 PM</p>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--secondary-color); margin-bottom: 10px;">Sunday</h4>
+                        <p style="color: white;">10:00 AM - 3:00 PM</p>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--secondary-color); margin-bottom: 10px;">Emergency</h4>
+                        <p style="color: white;">24/7 Available</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Section -->
+            <div style="margin-bottom: 60px;">
+                <h3 style="color: var(--primary-light); margin-bottom: 30px; font-size: 1.6rem; text-align: center;">Frequently Asked Questions</h3>
+                <div style="display: grid; gap: 20px;">
+                    <div style="background: var(--card-bg); padding: 20px; border-radius: 8px; border-left: 4px solid var(--primary-light);">
+                        <h4 style="color: var(--site-text); margin-bottom: 10px;">How do I book an appointment?</h4>
+                        <p style="color: var(--site-text-muted);">You can book appointments through our website, mobile app, or by calling our appointment desk. Registration is quick and easy.</p>
+                    </div>
+                    <div style="background: var(--card-bg); padding: 20px; border-radius: 8px; border-left: 4px solid var(--primary-light);">
+                        <h4 style="color: var(--site-text); margin-bottom: 10px;">What is your cancellation policy?</h4>
+                        <p style="color: var(--site-text-muted);">Appointments can be cancelled up to 24 hours before the scheduled time. Cancellations made within 24 hours may incur a fee.</p>
+                    </div>
+                    <div style="background: var(--card-bg); padding: 20px; border-radius: 8px; border-left: 4px solid var(--primary-light);">
+                        <h4 style="color: var(--site-text); margin-bottom: 10px;">Do you accept insurance?</h4>
+                        <p style="color: var(--site-text-muted);">Yes, we accept most major insurance plans. Please contact us for specific details about your insurance coverage.</p>
+                    </div>
+                    <div style="background: var(--card-bg); padding: 20px; border-radius: 8px; border-left: 4px solid var(--primary-light);">
+                        <h4 style="color: var(--site-text); margin-bottom: 10px;">Is telemedicine available?</h4>
+                        <p style="color: var(--site-text-muted);">Yes, we offer secure video consultations with our doctors. This is ideal for follow-ups and non-emergency consultations.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div style="text-align: center; background: var(--card-bg); padding: 40px; border-radius: 12px;">
+                <h3 style="color: var(--site-text); margin-bottom: 20px;">Ready to take charge of your health?</h3>
+                <a href="{{ url_for('auth_page') }}" class="btn btn-primary" style="padding: 15px 40px; font-size: 1.1rem;">
+                    <i class="fas fa-calendar-check"></i> Book Your Appointment Today
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <h3><i class="fas fa-heartbeat"></i> Rajgeet Multispecialist Hospital Clinic</h3>
+            <p>123 Health Street, Medical District, NY 10001</p>
+            <p>Phone: +1 (555) 123-4567 | Email: info@Rajgeet Multispecialist Hospital.com</p>
+            <div class="socials">
+                <i class="fab fa-facebook"></i>
+                <i class="fab fa-twitter"></i>
+                <i class="fab fa-instagram"></i>
+                <i class="fab fa-linkedin"></i>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2024 Rajgeet Multispecialist Hospital Clinic. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Contact form submission
+        document.querySelector('.contact-form').addEventListener('submit', (e) => {
+            // Form will be handled by Flask backend
+            console.log('Contact form submitted');
+        });
+    </script>
+</body>
+
+</html>

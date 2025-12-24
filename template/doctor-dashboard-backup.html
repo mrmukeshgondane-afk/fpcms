@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointments - Rajgeet Multispecialist Hospital</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <div class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fas fa-heartbeat"></i> <span>Rajgeet Multispecialist Hospital</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="{{ url_for('doctor_dashboard') }}"><i class="fas fa-th-large"></i> <span>Dashboard</span></a></li>
+                <li><a href="{{ url_for('doctor_appointments') }}" class="active"><i class="fas fa-calendar-check"></i>
+                        <span>Appointments</span></a></li>
+                <li><a href="{{ url_for('doctor_patients') }}"><i class="fas fa-user-injured"></i> <span>Patients</span></a></li>
+                <li><a href="{{ url_for('doctor_schedule') }}"><i class="fas fa-clock"></i> <span>Schedule</span></a></li>
+                <li><a href="{{ url_for('doctor_prescriptions') }}"><i class="fas fa-file-prescription"></i>
+                        <span>Prescriptions</span></a></li>
+                <li><a href="{{ url_for('doctor_reports') }}"><i class="fas fa-file-medical-alt"></i> <span>Reports</span></a></li>
+                <li><a href="{{ url_for('doctor_profile') }}"><i class="fas fa-user-md"></i> <span>Profile</span></a></li>
+                <li><a href="{{ url_for('doctor_settings') }}"><i class="fas fa-cog"></i> <span>Settings</span></a></li>
+                <li><a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a></li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <header class="header">
+                <h2>Appointments Management</h2>
+                <div class="user-profile">
+                    <div class="user-info">
+                        <h4 id="user-name">Dr. Rajendra</h4>
+                        <small>Cardiologist</small>
+                    </div>
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Doctor" class="user-img">
+                </div>
+            </header>
+
+            <div class="recent-grid">
+                <div class="table-card">
+                    <div class="table-header">
+                        <h3>All Appointments</h3>
+                        <button id="export-btn" class="btn btn-primary" style="padding: 10px 24px;">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Patient Name</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Problem</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#001</td>
+                                <td>John Doe</td>
+                                <td>Oct 25, 2023</td>
+                                <td>09:00 AM</td>
+                                <td>Fever & Flu</td>
+                                <td><span class="status pending">Pending</span></td>
+                                <td>
+                                    <i class="fas fa-check"
+                                        style="color: var(--success); cursor: pointer; margin-right: 10px;"
+                                        title="Approve"></i>
+                                    <i class="fas fa-times" style="color: var(--danger); cursor: pointer;"
+                                        title="Cancel"></i>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#002</td>
+                                <td>Sarah Smith</td>
+                                <td>Oct 25, 2023</td>
+                                <td>10:30 AM</td>
+                                <td>Regular Checkup</td>
+                                <td><span class="status approved">Approved</span></td>
+                                <td>
+                                    <i class="fas fa-eye" style="color: var(--primary-light); cursor: pointer;"
+                                        title="View"></i>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#003</td>
+                                <td>Mike Johnson</td>
+                                <td>Oct 26, 2023</td>
+                                <td>11:45 AM</td>
+                                <td>Dental Issue</td>
+                                <td><span class="status rejected">Cancelled</span></td>
+                                <td>
+                                    <i class="fas fa-eye" style="color: var(--primary-light); cursor: pointer;"
+                                        title="View"></i>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#004</td>
+                                <td>Emily Davis</td>
+                                <td>Oct 27, 2023</td>
+                                <td>02:15 PM</td>
+                                <td>Eye Test</td>
+                                <td><span class="status approved">Approved</span></td>
+                                <td>
+                                    <i class="fas fa-eye" style="color: var(--primary-light); cursor: pointer;"
+                                        title="View"></i>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#005</td>
+                                <td>Robert Brown</td>
+                                <td>Oct 28, 2023</td>
+                                <td>03:30 PM</td>
+                                <td>Back Pain</td>
+                                <td><span class="status pending">Pending</span></td>
+                                <td>
+                                    <i class="fas fa-check"
+                                        style="color: var(--success); cursor: pointer; margin-right: 10px;"
+                                        title="Approve"></i>
+                                    <i class="fas fa-times" style="color: var(--danger); cursor: pointer;"
+                                        title="Cancel"></i>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>

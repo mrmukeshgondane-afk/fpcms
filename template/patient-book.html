@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment - Rajgeet Multispecialist Hospital</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <div class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fas fa-heartbeat"></i> <span>Rajgeet Multispecialist Hospital</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="{{ url_for('patient_dashboard') }}"><i class="fas fa-home"></i> <span>Dashboard</span></a></li>
+                <li><a href="{{ url_for('patient_book') }}" class="active"><i class="fas fa-calendar-plus"></i> <span>Book
+                            Appointment</span></a></li>
+                <li><a href="{{ url_for('patient_appointments') }}"><i class="fas fa-calendar-alt"></i> <span>My
+                            Appointments</span></a></li>
+                <li><a href="{{ url_for('patient_prescriptions') }}"><i class="fas fa-file-prescription"></i>
+                        <span>Prescriptions</span></a></li>
+                <li><a href="{{ url_for('patient_history') }}"><i class="fas fa-history"></i> <span>Medical History</span></a></li>
+                <li><a href="{{ url_for('patient_doctors') }}"><i class="fas fa-user-md"></i> <span>Doctors</span></a></li>
+                <li><a href="{{ url_for('patient_profile') }}"><i class="fas fa-user"></i> <span>Profile</span></a></li>
+                <li><a href="{{ url_for('patient_settings') }}"><i class="fas fa-cog"></i> <span>Settings</span></a></li>
+                <li><a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a></li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <header class="header">
+                <h2>Book New Appointment</h2>
+                <div class="user-profile">
+                    <div class="user-info">
+                        <h4 id="user-name">John Doe</h4>
+                        <small>Patient ID: #P-1234</small>
+                    </div>
+                    <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Patient" class="user-img">
+                </div>
+            </header>
+
+            <div class="page-content">
+                <h3>Appointment Details</h3>
+                <form id="booking-form" style="margin-top: 25px; display: grid; gap: 20px;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="form-group">
+                            <select required>
+                                <option value="" disabled selected></option>
+                                <option>Cardiology</option>
+                                <option>Neurology</option>
+                                <option>Pediatrics</option>
+                                <option>Orthopedics</option>
+                                <option>Dermatology</option>
+                            </select>
+                            <label>Select Department</label>
+                        </div>
+                        <div class="form-group">
+                            <select required>
+                                <option value="" disabled selected></option>
+                                <option>Dr. Rajendra (Cardiologist)</option>
+                                <option>Dr. Johnson (Neurologist)</option>
+                                <option>Dr. Williams (Pediatrician)</option>
+                            </select>
+                            <label>Select Doctor</label>
+                        </div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="form-group">
+                            <input type="date" required>
+                            <label>Appointment Date</label>
+                        </div>
+                        <div class="form-group">
+                            <select required>
+                                <option value="" disabled selected></option>
+                                <option>09:00 AM</option>
+                                <option>10:00 AM</option>
+                                <option>11:00 AM</option>
+                                <option>02:00 PM</option>
+                                <option>03:00 PM</option>
+                                <option>04:00 PM</option>
+                            </select>
+                            <label>Appointment Time</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder=" " rows="4" required></textarea>
+                        <label>Describe your symptoms/problem</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: fit-content;">
+                        <i class="fas fa-calendar-check"></i> Confirm Booking
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>

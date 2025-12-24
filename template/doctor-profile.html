@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Rajgeet Multispecialist Hospital</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <div class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fas fa-heartbeat"></i> <span>Rajgeet Multispecialist Hospital</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="{{ url_for('doctor_dashboard') }}"><i class="fas fa-th-large"></i> <span>Dashboard</span></a></li>
+                <li><a href="{{ url_for('doctor_appointments') }}"><i class="fas fa-calendar-check"></i>
+                        <span>Appointments</span></a></li>
+                <li><a href="{{ url_for('doctor_patients') }}"><i class="fas fa-user-injured"></i> <span>Patients</span></a></li>
+                <li><a href="{{ url_for('doctor_schedule') }}"><i class="fas fa-clock"></i> <span>Schedule</span></a></li>
+                <li><a href="{{ url_for('doctor_prescriptions') }}"><i class="fas fa-file-prescription"></i>
+                        <span>Prescriptions</span></a></li>
+                <li><a href="{{ url_for('doctor_reports') }}"><i class="fas fa-file-medical-alt"></i> <span>Reports</span></a></li>
+                <li><a href="{{ url_for('doctor_profile') }}" class="active"><i class="fas fa-user-md"></i> <span>Profile</span></a>
+                </li>
+                <li><a href="{{ url_for('doctor_settings') }}"><i class="fas fa-cog"></i> <span>Settings</span></a></li>
+                <li><a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a></li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <header class="header">
+                <h2>My Profile</h2>
+                <div class="user-profile">
+                    <div class="user-info">
+                        <h4 id="user-name">Dr. Rajendra</h4>
+                        <small>Cardiologist</small>
+                    </div>
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Doctor" class="user-img">
+                </div>
+            </header>
+
+            <div class="page-content">
+                <h3>Personal Information</h3>
+                <form style="margin-top: 25px; display: grid; gap: 20px;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="form-group">
+                            <input type="text" value="Dr. John Smith" placeholder=" ">
+                            <label>Full Name</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" value="doctor@demo.com" placeholder=" ">
+                            <label>Email</label>
+                        </div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="form-group">
+                            <input type="tel" value="+1 555-0123" placeholder=" ">
+                            <label>Phone</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" value="Cardiologist" placeholder=" ">
+                            <label>Specialization</label>
+                        </div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="form-group">
+                            <input type="text" value="15 years" placeholder=" ">
+                            <label>Experience</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" value="MD, MBBS" placeholder=" ">
+                            <label>Qualification</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder=" "
+                            rows="4">Experienced cardiologist with expertise in heart disease treatment and prevention.</textarea>
+                        <label>Bio</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: fit-content;">
+                        <i class="fas fa-save"></i> Save Changes
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>

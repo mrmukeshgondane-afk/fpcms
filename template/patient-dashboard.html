@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard - Rajgeet Multispecialist Hospital</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fas fa-heartbeat"></i> <span>Rajgeet Multispecialist Hospital</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="{{ url_for('patient_dashboard') }}" class="active"><i class="fas fa-home"></i>
+                        <span>Dashboard</span></a></li>
+                <li><a href="{{ url_for('patient_book') }}"><i class="fas fa-calendar-plus"></i> <span>Book Appointment</span></a>
+                </li>
+                <li><a href="{{ url_for('patient_appointments') }}"><i class="fas fa-calendar-alt"></i> <span>My
+                            Appointments</span></a></li>
+                <li><a href="{{ url_for('patient_prescriptions') }}"><i class="fas fa-file-prescription"></i>
+                        <span>Prescriptions</span></a></li>
+                <li><a href="{{ url_for('patient_history') }}"><i class="fas fa-history"></i> <span>Medical History</span></a></li>
+                <li><a href="{{ url_for('patient_doctors') }}"><i class="fas fa-user-md"></i> <span>Doctors</span></a></li>
+                <li><a href="{{ url_for('patient_profile') }}"><i class="fas fa-user"></i> <span>Profile</span></a></li>
+                <li><a href="{{ url_for('patient_settings') }}"><i class="fas fa-cog"></i> <span>Settings</span></a></li>
+                <li><a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <header class="header">
+                <h2>Patient Dashboard</h2>
+                <div class="user-profile">
+                    <div class="user-info">
+                        <h4 id="user-name">John Doe</h4>
+                        <small>Patient ID: #P-1234</small>
+                    </div>
+                    <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Patient" class="user-img">
+                </div>
+            </header>
+
+            <div class="cards-grid">
+                <div class="card blue">
+                    <div class="card-icon"><i class="fas fa-calendar-check"></i></div>
+                    <div class="card-info">
+                        <h3>2</h3>
+                        <p>Upcoming Appointments</p>
+                    </div>
+                </div>
+                <div class="card green">
+                    <div class="card-icon"><i class="fas fa-file-medical"></i></div>
+                    <div class="card-info">
+                        <h3>12</h3>
+                        <p>Prescriptions</p>
+                    </div>
+                </div>
+                <div class="card orange">
+                    <div class="card-icon"><i class="fas fa-user-md"></i></div>
+                    <div class="card-info">
+                        <h3>5</h3>
+                        <p>Doctors Visited</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Health Chart -->
+            <div class="recent-grid" style="margin-bottom: 30px;">
+                <div class="table-card">
+                    <div class="table-header">
+                        <h3>Health Overview</h3>
+                    </div>
+                    <canvas id="healthChart" style="max-height: 300px;"></canvas>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="recent-grid">
+                <div class="table-card">
+                    <div class="table-header">
+                        <h3>Recent Activity</h3>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Activity</th>
+                                <th>Date</th>
+                                <th>Doctor</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Appointment Booked</td>
+                                <td>Oct 25, 2023</td>
+                                <td>Dr. Rajendra</td>
+                                <td><span class="status approved">Confirmed</span></td>
+                            </tr>
+                            <tr>
+                                <td>Prescription Issued</td>
+                                <td>Oct 20, 2023</td>
+                                <td>Dr. Johnson</td>
+                                <td><span class="status approved">Completed</span></td>
+                            </tr>
+                            <tr>
+                                <td>Lab Test Scheduled</td>
+                                <td>Nov 02, 2023</td>
+                                <td>Dr. Rajendra</td>
+                                <td><span class="status pending">Pending</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Initialize Health Chart
+        const ctx = document.getElementById('healthChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                datasets: [{
+                    label: 'Visits',
+                    data: [2, 3, 1, 4, 2, 3],
+                    backgroundColor: 'rgba(59, 130, 246, 0.5)',
+                    borderColor: '#3b82f6',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: { color: '#e2e8f0' }
+                    }
+                },
+                scales: {
+                    y: {
+                        ticks: { color: '#94a3b8' },
+                        grid: { color: 'rgba(255, 255, 255, 0.05)' }
+                    },
+                    x: {
+                        ticks: { color: '#94a3b8' },
+                        grid: { color: 'rgba(255, 255, 255, 0.05)' }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

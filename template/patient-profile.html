@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Rajgeet Multispecialist Hospital</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <div class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fas fa-heartbeat"></i> <span>Rajgeet Multispecialist Hospital</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="{{ url_for('patient_dashboard') }}"><i class="fas fa-home"></i> <span>Dashboard</span></a></li>
+                <li><a href="{{ url_for('patient_book') }}"><i class="fas fa-calendar-plus"></i> <span>Book Appointment</span></a>
+                </li>
+                <li><a href="{{ url_for('patient_appointments') }}"><i class="fas fa-calendar-alt"></i> <span>My
+                            Appointments</span></a></li>
+                <li><a href="{{ url_for('patient_prescriptions') }}"><i class="fas fa-file-prescription"></i>
+                        <span>Prescriptions</span></a></li>
+                <li><a href="{{ url_for('patient_history') }}"><i class="fas fa-history"></i> <span>Medical History</span></a></li>
+                <li><a href="{{ url_for('patient_doctors') }}"><i class="fas fa-user-md"></i> <span>Doctors</span></a></li>
+                <li><a href="{{ url_for('patient_profile') }}" class="active"><i class="fas fa-user"></i> <span>Profile</span></a>
+                </li>
+                <li><a href="{{ url_for('patient_settings') }}"><i class="fas fa-cog"></i> <span>Settings</span></a></li>
+                <li><a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a></li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <header class="header">
+                <h2>My Profile</h2>
+                <div class="user-profile">
+                    <div class="user-info">
+                        <h4 id="user-name">John Doe</h4>
+                        <small>Patient ID: #P-1234</small>
+                    </div>
+                    <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Patient" class="user-img">
+                </div>
+            </header>
+
+            <div class="page-content">
+                <h3>Personal Information</h3>
+                <form style="margin-top: 25px; display: grid; gap: 20px;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="form-group">
+                            <input type="text" value="John Doe" placeholder=" ">
+                            <label>Full Name</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" value="patient@demo.com" placeholder=" ">
+                            <label>Email</label>
+                        </div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="form-group">
+                            <input type="tel" value="+1 555-0456" placeholder=" ">
+                            <label>Phone</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="date" value="1990-05-15" placeholder=" ">
+                            <label>Date of Birth</label>
+                        </div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="form-group">
+                            <select>
+                                <option>Male</option>
+                                <option>Female</option>
+                                <option>Other</option>
+                            </select>
+                            <label>Gender</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" value="O+" placeholder=" ">
+                            <label>Blood Group</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder=" " rows="3">123 Main Street, New York, NY 10001</textarea>
+                        <label>Address</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: fit-content;">
+                        <i class="fas fa-save"></i> Save Changes
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>

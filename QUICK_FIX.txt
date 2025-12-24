@@ -1,0 +1,19 @@
+# SIMPLE FIX - Use HeidiSQL (You have password: admin)
+
+## Open HeidiSQL → Connect with:
+- User: root
+- Password: admin
+
+## Click "Query" tab → Paste this → Press F9:
+
+```sql
+CREATE USER IF NOT EXISTS 'cms_user'@'localhost' IDENTIFIED BY 'cms_password123';
+GRANT ALL PRIVILEGES ON cms.* TO 'cms_user'@'localhost';
+FLUSH PRIVILEGES;
+```
+
+## Edit app.py lines 98-99:
+Change `user="root", password="admin"` 
+To: `user="cms_user", password="cms_password123"`
+
+## Restart Flask - signup will work!

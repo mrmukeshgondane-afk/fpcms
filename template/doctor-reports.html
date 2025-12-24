@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - Rajgeet Multispecialist Hospital</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <div class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fas fa-heartbeat"></i> <span>Rajgeet Multispecialist Hospital</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="{{ url_for('doctor_dashboard') }}"><i class="fas fa-th-large"></i> <span>Dashboard</span></a></li>
+                <li><a href="{{ url_for('doctor_appointments') }}"><i class="fas fa-calendar-check"></i>
+                        <span>Appointments</span></a></li>
+                <li><a href="{{ url_for('doctor_patients') }}"><i class="fas fa-user-injured"></i> <span>Patients</span></a></li>
+                <li><a href="{{ url_for('doctor_schedule') }}"><i class="fas fa-clock"></i> <span>Schedule</span></a></li>
+                <li><a href="{{ url_for('doctor_prescriptions') }}"><i class="fas fa-file-prescription"></i>
+                        <span>Prescriptions</span></a></li>
+                <li><a href="{{ url_for('doctor_reports') }}" class="active"><i class="fas fa-file-medical-alt"></i>
+                        <span>Reports</span></a></li>
+                <li><a href="{{ url_for('doctor_profile') }}"><i class="fas fa-user-md"></i> <span>Profile</span></a></li>
+                <li><a href="{{ url_for('doctor_settings') }}"><i class="fas fa-cog"></i> <span>Settings</span></a></li>
+                <li><a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a></li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <header class="header">
+                <h2>Medical Reports</h2>
+                <div class="user-profile">
+                    <div class="user-info">
+                        <h4 id="user-name">Dr. Rajendra</h4>
+                        <small>Cardiologist</small>
+                    </div>
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Doctor" class="user-img">
+                </div>
+            </header>
+
+            <div class="cards-grid">
+                <div class="card blue">
+                    <div class="card-icon"><i class="fas fa-file-medical"></i></div>
+                    <div class="card-info">
+                        <h3>156</h3>
+                        <p>Total Reports</p>
+                    </div>
+                </div>
+                <div class="card green">
+                    <div class="card-icon"><i class="fas fa-check-circle"></i></div>
+                    <div class="card-info">
+                        <h3>142</h3>
+                        <p>Completed</p>
+                    </div>
+                </div>
+                <div class="card orange">
+                    <div class="card-icon"><i class="fas fa-hourglass-half"></i></div>
+                    <div class="card-info">
+                        <h3>14</h3>
+                        <p>Pending</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="recent-grid">
+                <div class="table-card">
+                    <div class="table-header">
+                        <h3>Recent Reports</h3>
+                        <button id="export-btn" class="btn btn-primary" style="padding: 10px 24px;">
+                            <i class="fas fa-download"></i> Export All
+                        </button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Report ID</th>
+                                <th>Patient Name</th>
+                                <th>Test Type</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#RPT-001</td>
+                                <td>John Doe</td>
+                                <td>Blood Test</td>
+                                <td>Oct 20, 2023</td>
+                                <td><span class="status approved">Completed</span></td>
+                                <td>
+                                    <i class="fas fa-eye"
+                                        style="color: var(--primary-light); cursor: pointer; margin-right: 10px;"
+                                        title="View"></i>
+                                    <i class="fas fa-download" style="color: var(--success); cursor: pointer;"
+                                        title="Download"></i>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#RPT-002</td>
+                                <td>Sarah Smith</td>
+                                <td>ECG</td>
+                                <td>Oct 22, 2023</td>
+                                <td><span class="status approved">Completed</span></td>
+                                <td>
+                                    <i class="fas fa-eye"
+                                        style="color: var(--primary-light); cursor: pointer; margin-right: 10px;"
+                                        title="View"></i>
+                                    <i class="fas fa-download" style="color: var(--success); cursor: pointer;"
+                                        title="Download"></i>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#RPT-003</td>
+                                <td>Mike Johnson</td>
+                                <td>X-Ray</td>
+                                <td>Oct 23, 2023</td>
+                                <td><span class="status pending">Pending</span></td>
+                                <td>
+                                    <i class="fas fa-eye" style="color: var(--primary-light); cursor: pointer;"
+                                        title="View"></i>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features & Facilities - Rajgeet Multispecialist Hospital</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-heartbeat"></i> Rajgeet Multispecialist Hospital
+        </div>
+        <ul class="nav-links">
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('about_page') }}">About</a></li>
+            <li><a href="{{ url_for('features_page') }}" class="active">Features</a></li>
+            <li><a href="{{ url_for('contact_page') }}">Contact</a></li>
+        </ul>
+        <div class="nav-buttons">
+            <a href="{{ url_for('auth_page') }}" class="btn btn-outline">Login</a>
+            <a href="{{ url_for('auth_page') }}" class="btn btn-primary">Sign Up</a>
+        </div>
+    </nav>
+
+    <section class="features-section" style="padding: 60px 0;">
+        <div class="about-container">
+            <div class="section-title">
+                <h2>Our Facilities & Services</h2>
+                <p>State-of-the-art medical facilities for comprehensive healthcare</p>
+            </div>
+
+            <!-- Main Features Grid -->
+            <div class="features-grid" style="margin-bottom: 60px;">
+                <div class="feature-card">
+                    <img src="{{ url_for('assets', filename='images/hospital.jpg') }}" alt="Hospital" class="feature-image">
+                    <div class="feature-content">
+                        <h3><i class="fas fa-hospital"></i> Modern Hospital</h3>
+                        <p>Our state-of-the-art hospital facility equipped with the latest medical technology and comfortable patient rooms.</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <img src="{{ url_for('assets', filename='images/lab.jpg') }}" alt="Laboratory" class="feature-image">
+                    <div class="feature-content">
+                        <h3><i class="fas fa-flask"></i> Advanced Laboratory</h3>
+                        <p>Cutting-edge diagnostic laboratory with advanced equipment for accurate and fast test results.</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <img src="{{ url_for('assets', filename='images/room.jpg') }}" alt="Patient Room" class="feature-image">
+                    <div class="feature-content">
+                        <h3><i class="fas fa-bed"></i> Comfortable Rooms</h3>
+                        <p>Well-equipped patient rooms designed for comfort and recovery with modern amenities.</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <img src="{{ url_for('assets', filename='images/staff.jpg') }}" alt="Medical Staff" class="feature-image">
+                    <div class="feature-content">
+                        <h3><i class="fas fa-user-nurse"></i> Professional Staff</h3>
+                        <p>Dedicated team of experienced nurses and medical staff providing compassionate care 24/7.</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <img src="{{ url_for('assets', filename='images/consultations.jpg') }}" alt="Consultation" class="feature-image">
+                    <div class="feature-content">
+                        <h3><i class="fas fa-stethoscope"></i> Expert Consultation</h3>
+                        <p>Personalized medical consultations with experienced doctors in a comfortable environment.</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <img src="{{ url_for('assets', filename='images/technology.jpg') }}" alt="Technology" class="feature-image">
+                    <div class="feature-content">
+                        <h3><i class="fas fa-laptop-medical"></i> Latest Technology</h3>
+                        <p>Advanced medical equipment and technology for precise diagnosis and effective treatment.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Specialized Services -->
+            <div style="margin-bottom: 60px;">
+                <h3 style="color: var(--primary-light); margin-bottom: 30px; font-size: 1.8rem; text-align: center;">Specialized Services</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px;">
+                    <div style="background: var(--card-bg); padding: 30px; border-radius: 12px; box-shadow: var(--card-shadow);">
+                        <h4 style="color: var(--secondary-color); margin-bottom: 15px; font-size: 1.3rem;">
+                            <i class="fas fa-heart"></i> Cardiology
+                        </h4>
+                        <p>Expert cardiac care including diagnosis, treatment, and management of all heart-related conditions.</p>
+                    </div>
+                    <div style="background: var(--card-bg); padding: 30px; border-radius: 12px; box-shadow: var(--card-shadow);">
+                        <h4 style="color: var(--secondary-color); margin-bottom: 15px; font-size: 1.3rem;">
+                            <i class="fas fa-lungs"></i> Pulmonology
+                        </h4>
+                        <p>Comprehensive respiratory care and treatment for all lung and breathing-related disorders.</p>
+                    </div>
+                    <div style="background: var(--card-bg); padding: 30px; border-radius: 12px; box-shadow: var(--card-shadow);">
+                        <h4 style="color: var(--secondary-color); margin-bottom: 15px; font-size: 1.3rem;">
+                            <i class="fas fa-brain"></i> Neurology
+                        </h4>
+                        <p>Expert neurological care for brain, spine, and nervous system disorders with advanced diagnostics.</p>
+                    </div>
+                    <div style="background: var(--card-bg); padding: 30px; border-radius: 12px; box-shadow: var(--card-shadow);">
+                        <h4 style="color: var(--secondary-color); margin-bottom: 15px; font-size: 1.3rem;">
+                            <i class="fas fa-bone"></i> Orthopedics
+                        </h4>
+                        <p>Specialized bone and joint care including surgery, physiotherapy, and rehabilitation services.</p>
+                    </div>
+                    <div style="background: var(--card-bg); padding: 30px; border-radius: 12px; box-shadow: var(--card-shadow);">
+                        <h4 style="color: var(--secondary-color); margin-bottom: 15px; font-size: 1.3rem;">
+                            <i class="fas fa-eye"></i> Ophthalmology
+                        </h4>
+                        <p>Complete eye care services including routine exams, surgery, and treatment of eye diseases.</p>
+                    </div>
+                    <div style="background: var(--card-bg); padding: 30px; border-radius: 12px; box-shadow: var(--card-shadow);">
+                        <h4 style="color: var(--secondary-color); margin-bottom: 15px; font-size: 1.3rem;">
+                            <i class="fas fa-tooth"></i> Dentistry
+                        </h4>
+                        <p>Comprehensive dental care including preventive, restorative, and cosmetic dentistry services.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Digital Features -->
+            <div style="background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%); 
+                        padding: 50px; border-radius: 12px; margin-bottom: 60px;">
+                <h3 style="color: white; margin-bottom: 30px; font-size: 1.8rem; text-align: center;">Digital Healthcare Platform</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px;">
+                    <div style="text-align: center;">
+                        <i style="font-size: 3rem; color: var(--secondary-color); margin-bottom: 15px; display: block;">
+                            <i class="fas fa-calendar-check"></i>
+                        </i>
+                        <h4 style="color: white; margin-bottom: 10px;">Online Booking</h4>
+                        <p style="color: rgba(255,255,255,0.9);">Easy appointment scheduling with real-time availability updates.</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <i style="font-size: 3rem; color: var(--secondary-color); margin-bottom: 15px; display: block;">
+                            <i class="fas fa-video"></i>
+                        </i>
+                        <h4 style="color: white; margin-bottom: 10px;">Telemedicine</h4>
+                        <p style="color: rgba(255,255,255,0.9);">Consult doctors remotely with secure video consultations.</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <i style="font-size: 3rem; color: var(--secondary-color); margin-bottom: 15px; display: block;">
+                            <i class="fas fa-file-medical"></i>
+                        </i>
+                        <h4 style="color: white; margin-bottom: 10px;">Digital Records</h4>
+                        <p style="color: rgba(255,255,255,0.9);">Access all medical records, reports, and prescriptions online.</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <i style="font-size: 3rem; color: var(--secondary-color); margin-bottom: 15px; display: block;">
+                            <i class="fas fa-bell"></i>
+                        </i>
+                        <h4 style="color: white; margin-bottom: 10px;">Notifications</h4>
+                        <p style="color: rgba(255,255,255,0.9);">Real-time alerts for appointments, prescriptions, and reports.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Button -->
+            <div style="text-align: center;">
+                <a href="{{ url_for('auth_page') }}" class="btn btn-primary" style="padding: 15px 40px; font-size: 1.1rem;">
+                    <i class="fas fa-calendar-check"></i> Book Appointment Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <h3><i class="fas fa-heartbeat"></i> Rajgeet Multispecialist Hospital Clinic</h3>
+            <p>123 Health Street, Medical District, NY 10001</p>
+            <p>Phone: +1 (555) 123-4567 | Email: info@Rajgeet Multispecialist Hospital.com</p>
+            <div class="socials">
+                <i class="fab fa-facebook"></i>
+                <i class="fab fa-twitter"></i>
+                <i class="fab fa-instagram"></i>
+                <i class="fab fa-linkedin"></i>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2024 Rajgeet Multispecialist Hospital Clinic. All Rights Reserved.
+        </div>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctors - Rajgeet Multispecialist Hospital</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <div class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fas fa-heartbeat"></i> <span>Rajgeet Multispecialist Hospital</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="{{ url_for('patient_dashboard') }}"><i class="fas fa-home"></i> <span>Dashboard</span></a></li>
+                <li><a href="{{ url_for('patient_book') }}"><i class="fas fa-calendar-plus"></i> <span>Book Appointment</span></a>
+                </li>
+                <li><a href="{{ url_for('patient_appointments') }}"><i class="fas fa-calendar-alt"></i> <span>My
+                            Appointments</span></a></li>
+                <li><a href="{{ url_for('patient_prescriptions') }}"><i class="fas fa-file-prescription"></i>
+                        <span>Prescriptions</span></a></li>
+                <li><a href="{{ url_for('patient_history') }}"><i class="fas fa-history"></i> <span>Medical History</span></a></li>
+                <li><a href="{{ url_for('patient_doctors') }}" class="active"><i class="fas fa-user-md"></i>
+                        <span>Doctors</span></a></li>
+                <li><a href="{{ url_for('patient_profile') }}"><i class="fas fa-user"></i> <span>Profile</span></a></li>
+                <li><a href="{{ url_for('patient_settings') }}"><i class="fas fa-cog"></i> <span>Settings</span></a></li>
+                <li><a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a></li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <header class="header">
+                <h2>Our Doctors</h2>
+                <div class="user-profile">
+                    <div class="user-info">
+                        <h4 id="user-name">John Doe</h4>
+                        <small>Patient ID: #P-1234</small>
+                    </div>
+                    <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Patient" class="user-img">
+                </div>
+            </header>
+
+            <div class="recent-grid">
+                <div class="table-card">
+                    <div class="table-header">
+                        <h3>Available Doctors</h3>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Doctor Name</th>
+                                <th>Specialization</th>
+                                <th>Experience</th>
+                                <th>Availability</th>
+                                <th>Rating</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Dr. John Smith</td>
+                                <td>Cardiologist</td>
+                                <td>15 years</td>
+                                <td><span class="status approved">Available</span></td>
+                                <td>⭐⭐⭐⭐⭐ (4.9)</td>
+                                <td>
+                                    <button class="btn btn-primary" style="padding: 6px 16px; font-size: 0.85rem;">
+                                        <i class="fas fa-calendar-plus"></i> Book
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Dr. Sarah Johnson</td>
+                                <td>Neurologist</td>
+                                <td>12 years</td>
+                                <td><span class="status approved">Available</span></td>
+                                <td>⭐⭐⭐⭐⭐ (4.8)</td>
+                                <td>
+                                    <button class="btn btn-primary" style="padding: 6px 16px; font-size: 0.85rem;">
+                                        <i class="fas fa-calendar-plus"></i> Book
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Dr. Michael Williams</td>
+                                <td>Pediatrician</td>
+                                <td>10 years</td>
+                                <td><span class="status pending">Busy</span></td>
+                                <td>⭐⭐⭐⭐ (4.7)</td>
+                                <td>
+                                    <button class="btn btn-outline" style="padding: 6px 16px; font-size: 0.85rem;"
+                                        disabled>
+                                        <i class="fas fa-calendar-plus"></i> Book
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Dr. Emily Davis</td>
+                                <td>Dermatologist</td>
+                                <td>8 years</td>
+                                <td><span class="status approved">Available</span></td>
+                                <td>⭐⭐⭐⭐⭐ (4.9)</td>
+                                <td>
+                                    <button class="btn btn-primary" style="padding: 6px 16px; font-size: 0.85rem;">
+                                        <i class="fas fa-calendar-plus"></i> Book
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>
